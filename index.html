@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Task Manager — лабораторна робота 5, DOM та Fetch API">
+    <meta name="author" content="Альона Чучупалова">
+    <title>Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>Task Manager</h1>
+            <p>Лабораторна робота 5 — DOM, події та API</p>
+        </header>
+
+        <main class="app-main">
+            <p id="user-info" class="app__user"></p>
+
+            <div id="loader" class="loader" hidden>
+                <span class="loader__spinner" aria-hidden="true"></span>
+                <span class="loader__text">Завантаження...</span>
+            </div>
+
+            <p id="error-message" class="app__error" role="alert" hidden></p>
+
+            <form id="task-form" class="app__form">
+                <label class="visually-hidden" for="task-input">Нове завдання</label>
+                <input type="text" id="task-input" class="app__input" placeholder="Що потрібно зробити?"
+                    autocomplete="off">
+                <button type="submit" id="add-btn" class="btn btn--primary" disabled>Додати</button>
+            </form>
+
+            <label class="visually-hidden" for="search-input">Пошук завдань</label>
+            <input type="search" id="search-input" class="search-input app__search"
+                placeholder="Пошук за текстом...">
+
+            <div class="filters" role="group" aria-label="Фільтр завдань">
+                <button type="button" class="filter-btn filter-btn--active" data-filter="all">Всі</button>
+                <button type="button" class="filter-btn" data-filter="active">Активні</button>
+                <button type="button" class="filter-btn" data-filter="completed">Виконані</button>
+            </div>
+
+            <p id="task-counter" class="app__counter">0 активних завдань</p>
+
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Альона Чучупалова</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
